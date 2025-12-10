@@ -1,49 +1,34 @@
-import socket
+import socket 
 from colored import fg
 
-# Cores
-main = fg("blue")
-open_color = fg("green")
-closed_color = fg("red")
+main = fg('blue')
+green = fg('green')
+closed = fg('red')
 
-# ASCII Art
-print(
-    main
-    + r"""  
-  ____        _   _                   _   _                       
- |  _ \ _   _| |_| |__   ___  _ __   | \ | |_ __ ___   __ _ _ __  
- | |_) | | | | __| '_ \ / _ \| '_ \  |  \| | '_ ` _ \ / _` | '_ \ 
- |  __/| |_| | |_| | | | (_) | | | | | |\  | | | | | | (_| | |_) |
- |_|    \__, |\__|_| |_|\___/|_| |_| |_| \_|_| |_| |_|\__,_| .__/ 
-        |___/                                              |_|    
-"""
-)
+print(main + "  ____        _   _                   _   _                       ")
+print(main + " |  _ \ _   _| |_| |__   ___  _ __   | \ | |_ __ ___   __ _ _ __  ")
+print(main + " | |_) | | | | __| '_ \ / _ \| '_ \  |  \| | '_ ` _ \ / _` | '_ \ ")
+print(main + " |  __/| |_| | |_| | | | (_) | | | | | |\  | | | | | | (_| | |_) |")
+print(main + " |_|    \__, |\__|_| |_|\___/|_| |_| |_| \_|_| |_| |_|\__,_| .__/ ")
+print(main + "        |___/                                              |_|    ")
+print("")
+print(main + "Coded by shawty1 (github.com/sh4wty1)")
+print("")
 
-print(main + "Coded by shawty1 (github.com/sh4wty1)\n")
-
-# Entrada do usuário
-target = input("URL or IP: ")
-print(
-    "\nTimeout é o tempo de resposta da URL/IP. Quanto maior, mais preciso (mas mais demorado)."
-)
-timeout = float(input("Set timeout (ex: 0.1, 0.2...) => "))
-
-# Lê as portas do arquivo txt
-with open("ports.txt", "r") as file:
-    ports = [int(line.strip()) for line in file if line.strip().isdigit()]
-
-# Scan
-for port in ports:
-    try:
-        client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        client.settimeout(timeout)
-        code = client.connect_ex((target, port))
-        if code == 0:
-            print(open_color + "#######")
-            print(open_color + f"OPEN {port}")
-            print(open_color + "#######")
-        else:
-            print(closed_color + f"CLOSED {port}")
-        client.close()
-    except Exception as e:
-        print(f"[!] Erro ao escanear a porta {port}: {e}")
+target = input('URL or IP: ')
+print("Timeout is the response time of the website or url port, so the longer the timeout is, more accurate the result will be.")
+print("Larger timeouts may take longer.")
+timeout = float(input('Set timeout(0.1, 0.2, 0.3...) => '))
+ports = open("ports.txt")
+lines = ports.readlines()
+for port in lines:
+    port = int(port)
+    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    client.settimeout(timeout)
+    code = client.connect_ex((target, port))
+    if code == 0:
+        print(green + "#######")
+        print(green + "OPEN", port)
+        print(green + "#######")
+    if code != 0:
+        print(closed + "CLOSED", port)
